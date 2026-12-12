@@ -1,3 +1,5 @@
+/* Logan Ibasitas | Ethan Burnes | Hai-Duong To */
+
 CREATE DATABASE IF NOT EXISTS university_project CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE university_project;
 
@@ -45,7 +47,8 @@ CREATE TABLE student_minor (
 CREATE TABLE course (
   course_no VARCHAR(20) PRIMARY KEY,
   course_title VARCHAR(100) NOT NULL,
-  textbook VARCHAR(150), units TINYINT UNSIGNED NOT NULL,
+  textbook VARCHAR(150),
+  units TINYINT UNSIGNED NOT NULL,
   dept_no INT NOT NULL,
   FOREIGN KEY (dept_no) REFERENCES department(dept_no)
 );
