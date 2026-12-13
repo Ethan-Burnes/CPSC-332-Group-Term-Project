@@ -144,16 +144,16 @@ small { color:#52667d; }
 <button type="submit">Find Classes</button></form></section>
 <section class="card"><h2>Professor: Grade Distribution</h2>
 <form method="get"><input type="hidden" name="action" value="grade_counts">
-<label for="grade_course">Course Number</label><input id="grade_course" name="course_no" placeholder="CPSC121" required>
+<label for="grade_course">Course Number</label><input id="grade_course" name="course_no" placeholder="CPSC 121" required>
 <label for="grade_section">Section Number</label><input id="grade_section" name="section_no" type="number" min="1" required>
 <button type="submit">Count Grades</button></form></section>
 <section class="card"><h2>Student: Course Sections</h2>
 <form method="get"><input type="hidden" name="action" value="course_sections">
-<label for="section_course">Course Number</label><input id="section_course" name="course_no" placeholder="CPSC121" required>
+<label for="section_course">Course Number</label><input id="section_course" name="course_no" placeholder="CPSC 121" required>
 <button type="submit">List Sections</button></form></section>
 <section class="card"><h2>Student: Course History</h2>
 <form method="get"><input type="hidden" name="action" value="student_grades">
-<label for="student_cwid">Campus-Wide ID (CWID)</label><input id="student_cwid" name="cwid" placeholder="800000001" required>
+<label for="student_cwid">Campus-Wide ID (CWID)</label><input id="student_cwid" name="cwid" placeholder="345987341" required>
 <button type="submit">Show Grades</button></form></section>
 </div>
 <?php if ($action !== ''): ?>
