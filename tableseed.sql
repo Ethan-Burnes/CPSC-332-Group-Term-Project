@@ -1,6 +1,6 @@
 /* Logan Ibasitas | Ethan Burnes | Hai-Duong To */
 
-USE university_project;
+USE cs332f??;
 
 /* 3 Professors */
 INSERT INTO professor (ssn, professor_name, street, city, state, zip_code, phone_area_code, phone_number, sex, title, salary) VALUES
@@ -29,7 +29,7 @@ INSERT INTO student (cwid, first_name, last_name, street, city, state, zip_code,
 ('123456789', 'Fredrick', 'Johnson',  '88 Fullerton',  'La Mesa',   'CA', '99821', '714', '4444444', 2),
 ('102918473', 'Charles',  'Shawn',    '68 Buena Park', 'Oceanside', 'CA', '92056', '714', '4321567', 2),
 ('748362912', 'Steve',    'Smith',    '80 Ranch',      'Encititas', 'CA', '92024', '714', '5795798', 2),
-('748362912', 'Paula',    'Grace',    '45 Flower',     'Oceanside', 'CA', '92054', '714', '2737575', 2);
+('723421296', 'Paula',    'Grace',    '45 Flower',     'Oceanside', 'CA', '92054', '714', '2737575', 2);
 
 /* Student Minors */
 INSERT INTO student_minor VALUES
@@ -49,13 +49,15 @@ INSERT INTO prerequisite (course_no, prereq_course_no) VALUES
 ('CPSC 131', 'CPSC 121');
 
 /* Sections */
-INSERT INTO sections (course_no, section_no, classroom, num_seats, meeting_days, begin_time, end_time, professor_ssn) VALUES
-('CPSC 121',  1, 'ECS-406', 33, 'Mon Wed', '8:00M',   '9:45AM',  '938444112'),
-('CPSC 131',  1, 'ECS-407', 30, 'Tue Thu', '10:00AM', '11:15AM', '912320213'),
-('CPSC 131',  2, 'ECS-407', 30, 'Tue Thu', '11:30AM', '12:45PM', '912320213'),
-('CPSC 332',  1, 'H-467',   31, 'Tue Thu', '2:00PM',  '3:15PM',  '938444112'),
-('MATH 150A', 1, 'MH-551',  32, 'Mon Wed', '8:30AM',  '9:50AM',  '344924192'),
-('MATH 150A', 2, 'MH-553',  34, 'Mon Wed', '12:15PM', '1:45PM',  '344924192');
+
+INSERT INTO section (course_no, section_no, classroom, num_seats, meeting_days, begin_time, end_time, professor_ssn) VALUES
+('CPSC 121',  1, 'ECS-406', 33, 'Mon Wed', '08:00:00', '09:45:00', '938444112'),
+('CPSC 131',  1, 'ECS-407', 30, 'Tue Thu', '10:00:00', '11:15:00', '912320213'),
+('CPSC 131',  2, 'ECS-407', 30, 'Tue Thu', '11:30:00', '12:45:00', '912320213'),
+('CPSC 332',  1, 'H-467',   31, 'Tue Thu', '14:00:00', '15:15:00', '938444112'),
+('MATH 150A', 1, 'MH-551',  32, 'Mon Wed', '08:30:00', '09:50:00', '344924192'),
+('MATH 150A', 2, 'MH-553',  34, 'Mon Wed', '12:15:00', '13:45:00', '344924192');
+
 
 /* 20 Enrollment Records */
 INSERT INTO enrollment (cwid, course_no, section_no, grade) VALUES
@@ -63,7 +65,7 @@ INSERT INTO enrollment (cwid, course_no, section_no, grade) VALUES
 ('999374001', 'CPSC 131',  2, 'A+'), ('999374001', 'CPSC 332',  1, 'B'),  ('999374001', 'MATH 150A', 2, 'A+'),
 ('021882635', 'CPSC 121',  1, 'A+'), ('021882635', 'CPSC 131',  1, 'C+'), ('021882635', 'MATH 150A', 1, 'A+'),
 ('495302433', 'MATH 150A', 1, 'A+'), ('495302433', 'CPSC 121',  1, 'B+'), ('495302433', 'CPSC 332',  1, 'A'),
-('123456789', 'CPSC 131',  1, 'A'),  ('123456789', 'CPSC 121',  1, 'A-'), ('123456789', 'Math 150A',  2, 'A+'),
-('999374001', 'CPSC 332',  1, 'B'),  ('999374001', 'MATH 150A', 2, 'A+'),
+('123456789', 'CPSC 131',  1, 'A'),  ('123456789', 'CPSC 121',  1, 'A-'), ('123456789', 'MATH 150A',  2, 'A+'),
+('723421296', 'CPSC 332',  1, 'B'),  ('723421296', 'MATH 150A', 2, 'A+'),
 ('102918473', 'CPSC 121',  1, 'A+'), ('102918473', 'CPSC 131',  1, 'C+'),
-('748362912', 'MATH 150A', 1, 'A+'), ('748362912', 'CPSC 131',  1, 'A');
+('748362912', 'MATH 150A', 1, 'A+'), ('748362912', 'CPSC 131',  2, 'A');

@@ -1,6 +1,7 @@
+<?php
+
 // Logan Ibasitas | Ethan Burnes | Hai-Duong To
 
-<?php
 require_once __DIR__ . '/config.php';
 
 function e($value) {

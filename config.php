@@ -1,6 +1,7 @@
+<?php
+
 // Logan Ibasitas | Ethan Burnes | Hai-Duong To
 
-<?php
 $host = 'mariadb';
 $dbname = 'cs332f??';
 $username = 'cs332f??';
@@ -12,4 +13,12 @@ $pdo = new PDO(
     $password
 );
 
-$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$pdo->setAttribute(
+    PDO::ATTR_DEFAULT_FETCH_MODE,
+    PDO::FETCH_ASSOC
+);
+
+$pdo->setAttribute(
+    PDO::ATTR_ERRMODE,
+    PDO::ERRMODE_EXCEPTION
+);

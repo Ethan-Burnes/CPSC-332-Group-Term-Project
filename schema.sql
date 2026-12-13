@@ -1,7 +1,6 @@
 /* Logan Ibasitas | Ethan Burnes | Hai-Duong To */
 
-CREATE DATABASE IF NOT EXISTS university_project CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE university_project;
+USE cs332f??;
 
 CREATE TABLE professor (
   ssn CHAR(9) PRIMARY KEY,
