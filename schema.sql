@@ -47,8 +47,7 @@ CREATE TABLE student_minor (
 CREATE TABLE course (
   course_no VARCHAR(20) PRIMARY KEY,
   course_title VARCHAR(100) NOT NULL,
-  textbook VARCHAR(150),
-  units TINYINT UNSIGNED NOT NULL,
+  textbook VARCHAR(150), units TINYINT UNSIGNED NOT NULL,
   dept_no INT NOT NULL,
   FOREIGN KEY (dept_no) REFERENCES department(dept_no)
 );
