@@ -3,8 +3,8 @@
 // Logan Ibasitas | Ethan Burnes | Hai-Duong To
 
 $host = 'mariadb';
-$dbname = 'cs332f??';
-$username = 'cs332f??';
+$dbname = 'cs332f17';
+$username = 'cs332f17';
 $password = 'YOUR_ASSIGNED_PASSWORD';
 
 $pdo = new PDO(

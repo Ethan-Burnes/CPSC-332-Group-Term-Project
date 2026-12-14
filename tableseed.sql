@@ -1,6 +1,6 @@
 /* Logan Ibasitas | Ethan Burnes | Hai-Duong To */
 
-USE cs332f??;
+USE cs332f17;
 
 /* 3 Professors */
 INSERT INTO professor (ssn, professor_name, street, city, state, zip_code, phone_area_code, phone_number, sex, title, salary) VALUES
