@@ -5,7 +5,7 @@
 $host = 'mariadb';
 $dbname = 'cs332f17';
 $username = 'cs332f17';
-$password = 'YOUR_ASSIGNED_PASSWORD';
+$password = '1MxEyd4v';
 
 $pdo = new PDO(
     "mysql:host=$host;dbname=$dbname;charset=utf8mb4",

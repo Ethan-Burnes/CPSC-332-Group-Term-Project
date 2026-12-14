@@ -1,6 +1,6 @@
 /* Logan Ibasitas | Ethan Burnes | Hai-Duong To */
 
-USE cs332f??;
+USE cs332f17;
 
 CREATE TABLE professor (
   ssn CHAR(9) PRIMARY KEY,
