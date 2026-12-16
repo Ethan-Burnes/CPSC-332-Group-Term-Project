@@ -2,7 +2,6 @@
 
 // Logan Ibasitas | Ethan Burnes | Hai-Duong To
 
-require_once dirname(__DIR__) . '/config.php';
 
 function e($value) {
     return htmlspecialchars((string)($value ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -28,53 +27,65 @@ function displayTable($rows, $columns) {
     echo '</tbody></table></div>';
 }
 
-$action = $_GET['action'] ?? '';
+$action = $_POST['action'] ?? '';
 $results = null;
 $error = '';
 $columns = [];
 $title = '';
 
-// Remember to do this
+$hostName = 'mariadb';
+$userName = 'cs332f17';
+$password = '1MxEyd4v';
+$dbName = 'cs332f17';
+$link = null;
 
 try {
+    mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+    $link = mysqli_connect($hostName, $userName, $password, $dbName);
+    $link->set_charset('utf8mb4');
     if ($action === 'professor_classes') {
-        $ssn = trim($_GET['ssn'] ?? '');
+        $ssn = trim($_POST['ssn'] ?? '');
         $title = 'Classes taught by professor';
         if ($ssn === '') { throw new InvalidArgumentException('Enter a professor SSN.'); }
-        $stmt = $pdo->prepare(
-            'SELECT c.course_title AS `Course Title`, s.course_no AS `Course Number`,
+        $SQL = 'SELECT c.course_title AS `Course Title`, s.course_no AS `Course Number`,
                     s.section_no AS `Section`, s.classroom AS `Classroom`,
                     s.meeting_days AS `Meeting Days`,
                     TIME_FORMAT(s.begin_time, \'%h:%i %p\') AS `Start Time`,
                     TIME_FORMAT(s.end_time, \'%h:%i %p\') AS `End Time`
              FROM section s JOIN course c ON c.course_no = s.course_no
-             WHERE s.professor_ssn = ?
-             ORDER BY s.course_no, s.section_no'
-        );
-        $stmt->execute([$ssn]);
-        $results = $stmt->fetchAll();
+             WHERE s.professor_ssn = ' . "'" . $link->real_escape_string($ssn) . "'" . '
+             ORDER BY s.course_no, s.section_no';
+        $result = $link->query($SQL);
+        $results = array();
+        $nor = $result->num_rows;
+        for ($i = 0; $i < $nor; $i++) {
+            $results[] = $result->fetch_assoc();
+        }
+        $result->free_result();
         $columns = ['Course Title', 'Course Number', 'Section', 'Classroom', 'Meeting Days', 'Start Time', 'End Time'];
     } elseif ($action === 'grade_counts') {
-        $courseNo = trim($_GET['course_no'] ?? '');
-        $sectionNo = trim($_GET['section_no'] ?? '');
+        $courseNo = trim($_POST['course_no'] ?? '');
+        $sectionNo = trim($_POST['section_no'] ?? '');
         $title = 'Grade distribution by section';
         if ($courseNo === '' || $sectionNo === '' || !ctype_digit($sectionNo)) {
             throw new InvalidArgumentException('Enter a course number and numeric section number.');
         }
-        $stmt = $pdo->prepare(
-            'SELECT COALESCE(grade, \'Not Assigned\') AS `Grade`, COUNT(*) AS `Student Count`
-             FROM enrollment WHERE course_no = ? AND section_no = ?
-             GROUP BY grade ORDER BY FIELD(grade, \'A+\',\'A\',\'A-\',\'B+\',\'B\',\'B-\',\'C+\',\'C\',\'C-\',\'D+\',\'D\',\'D-\',\'F\'), grade'
-        );
-        $stmt->execute([$courseNo, (int)$sectionNo]);
-        $results = $stmt->fetchAll();
+        $SQL = 'SELECT COALESCE(grade, \'Not Assigned\') AS `Grade`, COUNT(*) AS `Student Count`
+             FROM enrollment WHERE course_no = ' . "'" . $link->real_escape_string($courseNo) . "'" . ' AND section_no = ' . (int)$sectionNo . '
+             GROUP BY grade ORDER BY FIELD(grade, \'A+\',\'A\',\'A-\',\'B+\',\'B\',\'B-\',\'C+\',\'C\',\'C-\',\'D+\',\'D\',\'D-\',\'F\'), grade';
+        $result = $link->query($SQL);
+        $results = array();
+        $nor = $result->num_rows;
+        for ($i = 0; $i < $nor; $i++) {
+            $results[] = $result->fetch_assoc();
+        }
+        $result->free_result();
         $columns = ['Grade', 'Student Count'];
     } elseif ($action === 'course_sections') {
-        $courseNo = trim($_GET['course_no'] ?? '');
+        $courseNo = trim($_POST['course_no'] ?? '');
         $title = 'Sections and enrollment counts';
         if ($courseNo === '') { throw new InvalidArgumentException('Enter a course number.'); }
-        $stmt = $pdo->prepare(
-            'SELECT s.course_no AS `Course Number`, c.course_title AS `Course Title`,
+        $SQL = 'SELECT s.course_no AS `Course Number`, c.course_title AS `Course Title`,
                     s.section_no AS `Section`, s.classroom AS `Classroom`,
                     s.meeting_days AS `Meeting Days`,
                     TIME_FORMAT(s.begin_time, \'%h:%i %p\') AS `Start Time`,
@@ -82,32 +93,44 @@ try {
                     COUNT(e.cwid) AS `Students Enrolled`
              FROM section s JOIN course c ON c.course_no = s.course_no
              LEFT JOIN enrollment e ON e.course_no = s.course_no AND e.section_no = s.section_no
-             WHERE s.course_no = ?
+             WHERE s.course_no = ' . "'" . $link->real_escape_string($courseNo) . "'" . '
              GROUP BY s.course_no, c.course_title, s.section_no, s.classroom,
                       s.meeting_days, s.begin_time, s.end_time
-             ORDER BY s.section_no'
-        );
-        $stmt->execute([$courseNo]);
-        $results = $stmt->fetchAll();
+             ORDER BY s.section_no';
+        $result = $link->query($SQL);
+        $results = array();
+        $nor = $result->num_rows;
+        for ($i = 0; $i < $nor; $i++) {
+            $results[] = $result->fetch_assoc();
+        }
+        $result->free_result();
         $columns = ['Course Number', 'Course Title', 'Section', 'Classroom', 'Meeting Days', 'Start Time', 'End Time', 'Students Enrolled'];
     } elseif ($action === 'student_grades') {
-        $cwid = trim($_GET['cwid'] ?? '');
+        $cwid = trim($_POST['cwid'] ?? '');
         $title = 'Student courses and grades';
         if ($cwid === '') { throw new InvalidArgumentException('Enter a student CWID.'); }
-        $stmt = $pdo->prepare(
-            'SELECT e.course_no AS `Course Number`, c.course_title AS `Course Title`,
+        $SQL = 'SELECT e.course_no AS `Course Number`, c.course_title AS `Course Title`,
                     e.section_no AS `Section`, COALESCE(e.grade, \'Not Assigned\') AS `Grade`
              FROM enrollment e JOIN course c ON c.course_no = e.course_no
-             WHERE e.cwid = ? ORDER BY e.course_no, e.section_no'
-        );
-        $stmt->execute([$cwid]);
-        $results = $stmt->fetchAll();
+             WHERE e.cwid = ' . "'" . $link->real_escape_string($cwid) . "'" . ' ORDER BY e.course_no, e.section_no';
+        $result = $link->query($SQL);
+        $results = array();
+        $nor = $result->num_rows;
+        for ($i = 0; $i < $nor; $i++) {
+            $results[] = $result->fetch_assoc();
+        }
+        $result->free_result();
         $columns = ['Course Number', 'Course Title', 'Section', 'Grade'];
     }
 } catch (InvalidArgumentException $e) {
     $error = $e->getMessage();
-} catch (PDOException $e) {
-    $error = 'The query failed. Check database tables and server settings.';
+} catch (mysqli_sql_exception $e) {
+    error_log('University database error: ' . $e->getCode());
+    $error = 'Database connection or query failed.';
+} finally {
+    if ($link instanceof mysqli) {
+        $link->close();
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -139,24 +162,24 @@ small { color:#52667d; }
 <main>
 <div class="grid">
 <section class="card"><h2>Professor: Teaching Schedule</h2>
-<form method="get"><input type="hidden" name="action" value="professor_classes">
-<label for="prof_ssn">Professor SSN</label><input id="prof_ssn" name="ssn" value="<?= e($_GET['ssn'] ?? '') ?>" required>
+<form method="POST"><input type="hidden" name="action" value="professor_classes">
+<label for="prof_ssn">Professor SSN</label><input id="prof_ssn" name="ssn" value="<?= e($_POST['ssn'] ?? '') ?>" required>
 <button type="submit">Find Classes</button></form></section>
 <section class="card"><h2>Professor: Grade Distribution</h2>
-<form method="get"><input type="hidden" name="action" value="grade_counts">
+<form method="POST"><input type="hidden" name="action" value="grade_counts">
 <label for="grade_course">Course Number</label><input id="grade_course" name="course_no" placeholder="CPSC 121" required>
 <label for="grade_section">Section Number</label><input id="grade_section" name="section_no" type="number" min="1" required>
 <button type="submit">Count Grades</button></form></section>
 <section class="card"><h2>Student: Course Sections</h2>
-<form method="get"><input type="hidden" name="action" value="course_sections">
+<form method="POST"><input type="hidden" name="action" value="course_sections">
 <label for="section_course">Course Number</label><input id="section_course" name="course_no" placeholder="CPSC 121" required>
 <button type="submit">List Sections</button></form></section>
 <section class="card"><h2>Student: Course History</h2>
-<form method="get"><input type="hidden" name="action" value="student_grades">
+<form method="POST"><input type="hidden" name="action" value="student_grades">
 <label for="student_cwid">Campus-Wide ID (CWID)</label><input id="student_cwid" name="cwid" placeholder="345987341" required>
 <button type="submit">Show Grades</button></form></section>
 </div>
-<?php if ($action !== ''): ?>
+<?php if ($action !== '' || $error !== ''): ?>
 <section class="card results"><h2><?= e($title ?: 'Query Results') ?></h2>
 <?php if ($error !== ''): ?><p class="error"><?= e($error) ?></p>
 <?php elseif ($results !== null): ?><?php displayTable($results, $columns); ?><?php endif; ?>
