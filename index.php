@@ -158,7 +158,7 @@ small { color:#52667d; }
 </style>
 </head>
 <body>
-<header><h1>University Database</h1><div>CPSC 332 — Professor and Student Queries</div></header>
+<header><h1>CSUF University Database</h1><div>CPSC 332 Database Project — Professor and Student Queries by Logan Ibasitas, Ethan Burnes and Hai-Duong To</div></header>
 <main>
 <div class="grid">
 <section class="card"><h2>Professor: Teaching Schedule</h2>
